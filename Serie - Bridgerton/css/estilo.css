@@ -1,0 +1,610 @@
+/* 1. CABEÇALHO   */
+
+.cabecalho {
+    /* Fundo branco*/
+    background-color: #ffffff;
+    /* Espaçamento interno (vertical, horizontal) */
+    padding: 10px 40px;
+    /* Habilita o modelo de layout flexível */
+    display: flex;
+    /* Alinha os itens (logo, menu, botão) verticalmente ao centro */
+    align-items: center;
+    /* Distribui logo, menu e botão no container (espaço entre eles) */
+    justify-content: space-between;
+
+    /* Box-shadow mais sutil, dando profundidade sem ser pesado */
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+/* Logo */
+.logo {
+    /* Tamanho mais discreto */
+    font-size: 24px;
+    font-family: 'Cinzel', serif;
+    /* Cor escura para a logo (azul escuro) */
+    color: rgb(96, 96, 166);
+    margin: 0;
+    /* Garante que o logo não encolha em telas menores */
+    flex-shrink: 0;
+    /* Removendo estilos extras (text-shadow, font-family 'Georgia')  */
+}
+
+/* Menu Principal */
+.menu-principal {
+    /* Permite que o menu ocupe o espaço central disponível */
+    flex-grow: 1;
+    /* Centraliza os itens de navegação dentro do seu container flex */
+    display: flex;
+    justify-content: center;
+}
+
+/* Lista de Links */
+.menu-principal ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex; /* Alinha os itens da lista lado a lado */
+    gap: 5px; /* Espaço entre os links */
+}
+
+
+/* Links Individuais do Menu */
+.menu-principal ul li a {
+    color: #333; /* Cor escura para os links*/
+    text-decoration: none;
+    font-weight: 500; /* Peso de fonte normal*/
+    padding: 10px 16px;
+    border-radius: 6px;
+    transition: all 0.3s ease; /* Transição suave para hover e sublinhado */
+    position: relative; /* ESSENCIAL: Posição de referência para o sublinhado animado (::after) */
+}
+
+/* Efeito sublinhado animado - Elemento pseudo-after */
+.menu-principal ul li a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    /* Inicia com 0% de largura */
+    width: 0%;
+    height: 2px;
+    /* Cor de destaque (amarelo/dourado) */
+    background-color: #6060A6FF;
+    transition: 0.3s;
+}
+
+/* Efeito: Aumenta a largura do sublinhado para 100% no hover */
+.menu-principal ul li a:hover::after {
+    width: 100%;
+}
+
+/* Hover de Fundo no Link*/
+.menu-principal ul li a:hover {
+    /* Fundo suave transparente para dar um toque no hover */
+    background-color: rgba(255, 183, 10, 0.1);
+    /* Cor do texto fica preta para contraste */
+    color: #1b1f3b;
+}
+
+/* Botão de Contato canto superior */
+.botao-contato {
+    background-color: #6060A6FF; /* Dourado/Amarelo de destaque */
+    color: #1b1f3b; /* Texto escuro para contraste */
+    text-decoration: none;
+    font-weight: bold;
+    padding: 12px 20px;
+    border-radius: 4px;
+    margin-left: 20px;
+    transition: background-color 0.3s ease;
+    /* Garante que o botão não encolha */
+    flex-shrink: 0;
+}
+
+.botao-contato:hover {
+    /* Tom um pouco mais escuro no hover */
+    background-color: #6060A6FF;
+}
+
+
+
+/* 2. BANNER DE CABEÇALHO  */
+
+.banner img{
+    /* Garante que a imagem ocupe 100% da largura */
+    width: 100%;
+    /* Remove espaço extra que pode ser adicionado pelo navegador */
+    display: block;
+    /* Limita a altura do banner */
+    max-height: 400px;
+    /* Recorta e preenche o espaço sem distorcer a imagem */
+    object-fit: cover;
+    /* Borda inferior de destaque */
+    border-bottom: 3px solid #6060A6FF;
+    /* Arredondamento apenas nas bordas inferiores */
+    border-radius: 0 0 10px 10px;
+}
+
+
+/*  3. CAIXAS DE CONTEÚDO (INTRODUÇÃO)  */
+
+.introducao, .introducao-serie {
+    background: linear-gradient(145deg, #fffefa, #f0f0f5);
+    padding: 30px 25px;
+    margin: 25px auto;
+    max-width: 1000px;
+    border-radius: 12px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    text-align: center;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+
+
+/* Títulos internos das caixas */
+.introducao h2, .introducao-serie h2 {
+    margin-top: 0;
+    color: #6060A6FF;
+    font-family: 'Cinzel', serif;
+    font-size: 2.2rem;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+/* Parágrafos de Texto */
+.introducao p, .introducao-serie p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #333;
+    max-width: 800px;
+    margin: 15px auto;
+    /* Justifica o texto para melhor leitura em blocos grandes */
+    text-align: justify;
+    position: relative; /* Base para o pseudo-elemento ::before */
+}
+
+/* Parágrafo com leve borda lateral dourada para destaque (Pseudo-elemento) */
+.introducao p::before, .introducao-serie p::before {
+    content: '';
+    position: absolute;
+    left: -15px; /* Posição fora do padding do parágrafo */
+    top: 0;
+    width: 4px;
+    height: 100%;
+    background-color: #6060A6FF; /* Linha Dourada */
+    border-radius: 2px;
+}
+
+
+/* Estilo de Botões Padrão (Geral) */
+.botao {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 12px 25px;
+    /* Cores invertidas do tema (fundo escuro, texto dourado) */
+    background-color: #1b1f3b;
+    color: #6060A6FF;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 6px;
+    transition: background 0.3s, color 0.3s;
+}
+
+.botao:hover {
+    /* Inversão de cores no hover */
+    background-color:#6060A6FF;
+    color: #1b1f3b;}
+
+/*  4. RODAPÉ  */
+
+.rodape {
+    /* Fundo preto padrão para rodapés */
+    background-color: #1b1f3b ;
+    /* Cor dourada/amarela para contraste */
+    color: #6060A6FF;
+    text-align: center;
+    padding: 25px;
+    margin-top: 40px;
+    /* Borda superior de destaque (dourada) */
+    border-top: 3px solid #6060A6FF;
+    font-family: 'Cinzel', serif;
+}
+
+.rodape p {
+    margin: 6px 0;
+    font-size: 14px;
+}
+
+
+/*  6. TABELA ESTILIZADA   */
+
+.tabela {
+    width: 100%;
+    max-width: 900px;
+    margin: 25px auto;
+    /* Garante que bordas adjacentes sejam combinadas */
+    border-collapse: collapse;
+    background: #ffffff;
+    border-radius: 10px;
+    /* Esconde partes da tabela que podem estar fora do border-radius */
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.tabela th {
+    /* Fundo azul escuro elegante para o cabeçalho */
+    background-color: #6060A6FF;
+    color: #ffffff; /* Texto dourado/Amarelado */
+    padding: 14px;
+    font-size: 1.1rem;
+    text-align: left;
+}
+
+.tabela td {
+    padding: 12px 14px;
+    font-size: 1rem;
+    color: #333;
+    border-bottom: 1px solid #ddd;
+}
+
+/* Linhas alternadas  para melhorar a leitura */
+.tabela tr:nth-child(even) {
+    background-color: #f8f8f8;
+}
+
+/* Remove a borda inferior da última linha para um acabamento limpo */
+.tabela tr:last-child td {
+    border-bottom: none;
+}
+
+/* Efeito hover para destacar a linha selecionada */
+.tabela tr:hover {
+    background-color: #6060A6FF; /* Dourado clarinho */
+    transition: 0.2s;
+}
+
+/*  7. ESTILO DA LISTA DE TEMPORADAS (OL) */
+
+.lista-temporadas {
+    /* Limita a largura do bloco */
+    max-width: 500px;
+    /* Centraliza e aplica margem */
+    margin: 15px auto 0 auto;
+    /* Garante que os números da lista ordenada (OL) estejam alinhados */
+    text-align: left;
+    /* Espaçamento interno (para os números não ficarem grudados na borda) */
+    padding-left: 20px;
+}
+
+.lista-temporadas li {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #333;
+    /* Linha sutil para separar os itens */
+    border-bottom: 1px dashed #ddd;
+    padding: 5px 0;
+}
+
+/* Remove a linha de baixo do último item */
+.lista-temporadas li:last-child {
+    border-bottom: none;
+}
+
+
+/* 8. ESTILOS DE FORMULÁRIO (VERSÃO MODERNA) */
+
+.form-contato {
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 40px;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.form-contato h3 {
+    text-align: center;
+    color: #6060A6FF; /* lilás mais escuro */
+    font-size: 2rem;
+    margin-bottom: 30px;
+    font-family: 'Cinzel', serif;
+
+}
+
+/* Grupo */
+.grupo-form {
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    font-family: 'Cinzel', serif;
+}
+
+/* Label */
+.form-contato label {
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #444;
+    font-family: 'Cinzel', serif;
+}
+
+/* Inputs e textarea */
+.form-contato input,
+.form-contato select,
+.form-contato textarea {
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    outline: none;
+    font-family: 'Cinzel', serif;
+}
+
+/* Efeito ao clicar */
+.form-contato input:focus,
+.form-contato select:focus,
+.form-contato textarea:focus {
+    border-color: #6060A6FF;
+    box-shadow: 0 0 0 3px rgba(142, 68, 173, 0.15);
+}
+
+/* Textarea */
+.form-contato textarea {
+    min-height: 130px;
+    resize: vertical;
+    font-family: 'Cinzel', serif;
+}
+
+/* Botões */
+.grupo-botoes {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.botao,
+.botao-limpar {
+    padding: 12px 28px;
+    border-radius: 30px;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/* Botão principal */
+.botao {
+    background: #6060A6FF;
+    color: #fff;
+}
+
+.botao:hover {
+    background: #6060A6FF;
+    transform: translateY(-2px);
+}
+
+/* Botão limpar */
+.botao-limpar {
+    background: #ddd;
+    color: #444;
+    margin-left: 10px;
+}
+
+.botao-limpar:hover {
+    background: #bbb;
+}
+
+/* Linha divisória moderna */
+hr {
+    border: none;
+    height: 1px;
+    background: linear-gradient(to right, transparent, #ccc, transparent);
+    margin: 40px 0;
+}
+
+/* ==========================================================================
+   1. CONFIGURAÇÕES GERAIS E INTRODUÇÃO
+   ========================================================================== */
+
+/* Estilização dos títulos principais da página e das seções */
+.titulo-pagina,
+.titulo-secao {
+    font-family: 'Cinzel', serif; /* Fonte elegante com estilo clássico */
+    color: #6060a6;              /* Azul escuro profundo */
+    text-align: center;
+    margin: 40px 0;
+}
+
+/* Bloco de introdução (Sinopse/Sobre) */
+.introducao-serie {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 15px;         /* Bordas bem arredondadas */
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05); /* Sombra suave para profundidade */
+    text-align: center;
+}
+
+/* Pequeno bloco de informações rápidas (Criadores/Gênero) */
+.info-rapida {
+    display: flex;
+    justify-content: center;
+    gap: 30px;                   /* Espaçamento entre os itens */
+    margin: 20px 0;
+    color: #6060a6;              /* Tom lilás/roxo */
+    font-weight: 600;
+}
+
+/* ==========================================================================
+   2. GRID E CARDS DE PERSONAGENS (IRMÃOS BRIDGERTON)
+   ========================================================================== */
+
+/* Container que organiza os cards em colunas automáticas */
+.container-personagens {
+    display: grid;
+    /* Cria colunas de no mínimo 280px que se ajustam à largura da tela */
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    max-width: 1200px;
+    margin: 0 auto 50px auto;
+    padding: 0 20px;
+}
+
+/* Estilo individual de cada cartão de personagem */
+.card-personagem {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    text-align: center;
+    /* Transição suave para o efeito de passar o mouse */
+    transition: transform 0.3s ease, border-color 0.3s ease;
+    border: 1px solid #eee;
+}
+
+/* Efeito de levitação ao passar o mouse no card */
+.card-personagem:hover {
+    transform: translateY(-8px); /* Sobe o card levemente */
+    border-color: #6060a6;       /* Borda dourada no foco */
+}
+
+/* Container para as fotos do Ator e do Personagem lado a lado */
+.fotos-duplas {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 15px;
+}
+
+/* Ajuste das imagens dentro dos cards */
+.fotos-duplas img {
+    width: 110px;
+    height: 150px;
+    object-fit: cover;           /* Garante que a foto preencha sem distorcer */
+    border-radius: 6px;
+    border: 2px solid #f0f0f5;
+}
+
+/* Nome do Ator */
+.card-personagem h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 1.1rem;
+    margin: 5px 0;
+}
+
+/* Nome do Personagem */
+.card-personagem h4 {
+    color: #6060a6;
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+}
+
+/* Descrição curta do personagem */
+.card-personagem p {
+    font-size: 0.9rem;
+    line-height: 1.4;
+    color: #666;
+}
+
+/* ==========================================================================
+   3. SEÇÃO FINAL (CARD DA VIOLET + TABELA)
+   ========================================================================== */
+
+/* Layout Flexbox para colocar o card da Violet ao lado da tabela */
+.secao-final {
+    display: flex;
+    align-items: flex-start;     /* Alinha os itens pelo topo */
+    justify-content: center;
+    gap: 40px;
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+/* Estilo específico para o card da Violet (Matriarca) */
+.card-personagem-violet {
+    flex: 0 0 300px;             /* Mantém a largura fixa em 300px */
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    text-align: center;
+    border: 1px solid #eee;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.card-personagem-violet:hover {
+    transform: translateY(-8px);
+    border-color: #6060a6;
+}
+
+/* Tipografia específica para o card da Violet */
+.card-personagem-violet h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 1.1rem;
+    color: #1b1f3b;
+    margin: 5px 0;
+    text-transform: uppercase;   /* Nome em letras maiúsculas */
+}
+
+.card-personagem-violet h4 {
+    font-family: 'Segoe UI', sans-serif;
+    color: #6060a6;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.card-personagem-violet p {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: #666;
+}
+
+/* ==========================================================================
+   4. TABELA DE PERSONAGENS SECUNDÁRIOS
+   ========================================================================== */
+
+/* Container que segura a tabela à direita */
+.container-tabela-lateral {
+    flex: 1;                     /* Ocupa o espaço restante disponível */
+    max-width: 600px;
+}
+
+.titulo-tabela-pequeno {
+    font-family: 'Cinzel', serif;
+    font-size: 1.4rem;
+    color: #6060a6;
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+/* Estilização visual da tabela */
+.tabela-importante {
+    width: 100%;
+    border-collapse: collapse;   /* Remove espaços entre as bordas das células */
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;            /* Garante que o arredondamento corte o conteúdo */
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+/* Cabeçalho da tabela */
+.tabela-importante th {
+    background: #6060a6;         /* Fundo azul escuro */
+    color: #ffffff;              /* Texto dourado */
+    padding: 15px;
+    text-align: left;
+    font-size: 0.95rem;
+}
+
+/* Células da tabela */
+.tabela-importante td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #eee;
+    font-size: 0.9rem;
+    color: #333;
+}
+
+/* Efeito de destaque ao passar o mouse na linha da tabela */
+.tabela-importante tr:hover {
+    background-color: #fdf9ec;   /* Amarelo muito claro */
+}
